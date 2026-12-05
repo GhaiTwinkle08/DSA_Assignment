@@ -1,0 +1,686 @@
+\\Question-1
+
+
+
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int a[100], n, key;
+    
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    cout << "Enter elements in sorted order: ";
+    for (int i = 0; i < n; i++)
+        cin >> a[i];
+
+    cout << "Enter element to search: ";
+    cin >> key;
+
+    int low = 0, high = n - 1;
+    bool found = false;
+
+    while (low <= high) {
+        int mid = (low + high) / 2;
+
+        if (a[mid] == key) {
+            cout << "Element found at position " << mid + 1;
+            found = true;
+            break;
+        }
+        else if (a[mid] < key)
+            low = mid + 1;
+        else
+            high = mid - 1;
+    }
+
+    if (!found)
+        cout << "Element not found";
+
+    return 0;
+}
+
+
+
+
+\\Question-2
+
+
+
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int a[] = {64, 34, 25, 12, 22, 11, 90};
+    int n = 7;
+
+    for (int i = 0; i < n - 1; i++) {
+
+        for (int j = 0; j < n - i - 1; j++) {
+
+            if (a[j] > a[j + 1]) {
+                int temp = a[j];
+                a[j] = a[j + 1];
+                a[j + 1] = temp;
+            }
+        }
+    }
+
+    cout << "Sorted array: ";
+
+    for (int i = 0; i < n; i++)
+        cout << a[i] << " ";
+
+    return 0;
+}
+
+
+
+
+\\Question-3
+
+
+
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int a[100], n;
+
+    cout << "Enter n: ";
+    cin >> n;
+
+    cout << "Enter " << n - 1 << " elements: ";
+
+    for (int i = 0; i < n - 1; i++)
+        cin >> a[i];
+
+    int sum = n * (n + 1) / 2;
+
+    for (int i = 0; i < n - 1; i++)
+        sum = sum - a[i];
+
+    cout << "Missing number: " << sum;
+
+    return 0;
+}
+
+
+
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int a[100], n;
+
+    cout << "Enter n: ";
+    cin >> n;
+
+    cout << "Enter " << n - 1 << " sorted elements: ";
+
+    for (int i = 0; i < n - 1; i++)
+        cin >> a[i];
+
+    int low = 0;
+    int high = n - 2;
+
+    while (low <= high) {
+
+        int mid = (low + high) / 2;
+
+        if (a[mid] == mid + 1)
+            low = mid + 1;
+        else
+            high = mid - 1;
+    }
+
+    cout << "Missing number: " << low + 1;
+
+    return 0;
+}
+
+
+
+
+\\Question-4
+
+
+
+
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+int main() {
+    char s1[100], s2[100];
+
+    cout << "Enter first string: ";
+    cin >> s1;
+
+    cout << "Enter second string: ";
+    cin >> s2;
+
+    strcat(s1, s2);
+
+    cout << "Concatenated string: " << s1;
+
+    return 0;
+}
+
+
+
+
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+int main() {
+    char s[100];
+
+    cout << "Enter string: ";
+    cin >> s;
+
+    int n = strlen(s);
+
+    for (int i = n - 1; i >= 0; i--)
+        cout << s[i];
+
+    return 0;
+}
+
+
+
+
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    char s[100];
+
+    cout << "Enter string: ";
+    cin >> s;
+
+    cout << "String without vowels: ";
+
+    for (int i = 0; s[i] != '\0'; i++) {
+
+        if (s[i] != 'a' && s[i] != 'e' && s[i] != 'i' &&
+            s[i] != 'o' && s[i] != 'u' &&
+            s[i] != 'A' && s[i] != 'E' && s[i] != 'I' &&
+            s[i] != 'O' && s[i] != 'U') {
+
+            cout << s[i];
+        }
+    }
+
+    return 0;
+}
+
+
+
+
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+int main() {
+    char s[10][100], temp[100];
+    int n;
+
+    cout << "Enter number of strings: ";
+    cin >> n;
+
+    cout << "Enter strings:\n";
+
+    for (int i = 0; i < n; i++)
+        cin >> s[i];
+
+    for (int i = 0; i < n - 1; i++) {
+
+        for (int j = 0; j < n - i - 1; j++) {
+
+            if (strcmp(s[j], s[j + 1]) > 0) {
+
+                strcpy(temp, s[j]);
+                strcpy(s[j], s[j + 1]);
+                strcpy(s[j + 1], temp);
+            }
+        }
+    }
+
+    cout << "Strings in alphabetical order:\n";
+
+    for (int i = 0; i < n; i++)
+        cout << s[i] << endl;
+
+    return 0;
+}
+
+
+
+
+
+#include <iostream>
+#include <cctype>
+using namespace std;
+
+int main() {
+    char ch;
+
+    cout << "Enter an uppercase character: ";
+    cin >> ch;
+
+    cout << "Lowercase: " << tolower(ch);
+
+    return 0;
+}
+
+
+
+
+
+\\Question-5
+
+
+
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+
+    cout << "Enter size: ";
+    cin >> n;
+
+    int a[n];
+
+    cout << "Enter diagonal elements: ";
+
+    for (int i = 0; i < n; i++)
+        cin >> a[i];
+
+    cout << "Diagonal elements: ";
+
+    for (int i = 0; i < n; i++)
+        cout << a[i] << " ";
+
+    return 0;
+}
+
+
+
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+
+    cout << "Enter size: ";
+    cin >> n;
+
+    int a[100];
+
+    cout << "Enter " << 3 * n - 2 << " elements: ";
+
+    for (int i = 0; i < 3 * n - 2; i++)
+        cin >> a[i];
+
+    cout << "Stored elements: ";
+
+    for (int i = 0; i < 3 * n - 2; i++)
+        cout << a[i] << " ";
+
+    return 0;
+}
+
+
+
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+
+    cout << "Enter size: ";
+    cin >> n;
+
+    int a[100];
+
+    cout << "Enter " << n * (n + 1) / 2 << " elements: ";
+
+    for (int i = 0; i < n * (n + 1) / 2; i++)
+        cin >> a[i];
+
+    cout << "Stored elements: ";
+
+    for (int i = 0; i < n * (n + 1) / 2; i++)
+        cout << a[i] << " ";
+
+    return 0;
+}
+
+
+
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+
+    cout << "Enter size: ";
+    cin >> n;
+
+    int a[100];
+
+    cout << "Enter " << n * (n + 1) / 2 << " elements: ";
+
+    for (int i = 0; i < n * (n + 1) / 2; i++)
+        cin >> a[i];
+
+    cout << "Stored elements: ";
+
+    for (int i = 0; i < n * (n + 1) / 2; i++)
+        cout << a[i] << " ";
+
+    return 0;
+}
+
+
+
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+
+    cout << "Enter size: ";
+    cin >> n;
+
+    int a[100];
+
+    cout << "Enter lower triangular elements: ";
+
+    for (int i = 0; i < n * (n + 1) / 2; i++)
+        cin >> a[i];
+
+    cout << "Stored elements: ";
+
+    for (int i = 0; i < n * (n + 1) / 2; i++)
+        cout << a[i] << " ";
+
+    return 0;
+}
+
+
+
+
+\\Question-6
+
+
+
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int a[100][3], t[100][3];
+    int n;
+
+    cout << "Enter number of non-zero elements: ";
+    cin >> n;
+
+    cout << "Enter row, column and value:\n";
+
+    for (int i = 0; i < n; i++)
+        cin >> a[i][0] >> a[i][1] >> a[i][2];
+
+    for (int i = 0; i < n; i++) {
+        t[i][0] = a[i][1];
+        t[i][1] = a[i][0];
+        t[i][2] = a[i][2];
+    }
+
+    cout << "\nTranspose:\n";
+
+    for (int i = 0; i < n; i++)
+        cout << t[i][0] << " "
+             << t[i][1] << " "
+             << t[i][2] << endl;
+
+    return 0;
+}
+
+
+
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int a[100][3], b[100][3], c[200][3];
+    int n1, n2, k = 0;
+
+    cout << "Enter number of non-zero elements in A: ";
+    cin >> n1;
+
+    cout << "Enter row column value for A:\n";
+
+    for (int i = 0; i < n1; i++)
+        cin >> a[i][0] >> a[i][1] >> a[i][2];
+
+    cout << "Enter number of non-zero elements in B: ";
+    cin >> n2;
+
+    cout << "Enter row column value for B:\n";
+
+    for (int i = 0; i < n2; i++)
+        cin >> b[i][0] >> b[i][1] >> b[i][2];
+
+    int i = 0, j = 0;
+
+    while (i < n1 && j < n2) {
+
+        if (a[i][0] == b[j][0] && a[i][1] == b[j][1]) {
+            c[k][0] = a[i][0];
+            c[k][1] = a[i][1];
+            c[k][2] = a[i][2] + b[j][2];
+            i++;
+            j++;
+        }
+        else if (a[i][0] < b[j][0] ||
+                (a[i][0] == b[j][0] && a[i][1] < b[j][1])) {
+            c[k][0] = a[i][0];
+            c[k][1] = a[i][1];
+            c[k][2] = a[i][2];
+            i++;
+        }
+        else {
+            c[k][0] = b[j][0];
+            c[k][1] = b[j][1];
+            c[k][2] = b[j][2];
+            j++;
+        }
+
+        k++;
+    }
+
+    while (i < n1) {
+        c[k][0] = a[i][0];
+        c[k][1] = a[i][1];
+        c[k][2] = a[i][2];
+        i++;
+        k++;
+    }
+
+    while (j < n2) {
+        c[k][0] = b[j][0];
+        c[k][1] = b[j][1];
+        c[k][2] = b[j][2];
+        j++;
+        k++;
+    }
+
+    cout << "\nResult:\n";
+
+    for (int i = 0; i < k; i++)
+        cout << c[i][0] << " "
+             << c[i][1] << " "
+             << c[i][2] << endl;
+
+    return 0;
+}
+
+
+
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int a[10][10] = {0};
+    int b[10][10] = {0};
+    int c[10][10] = {0};
+
+    int r1, c1, r2, c2, n, x, y, value;
+
+    cout << "Enter rows and columns of A: ";
+    cin >> r1 >> c1;
+
+    cout << "Enter number of non-zero elements in A: ";
+    cin >> n;
+
+    cout << "Enter row column value:\n";
+
+    for (int i = 0; i < n; i++) {
+        cin >> x >> y >> value;
+        a[x][y] = value;
+    }
+
+    cout << "Enter rows and columns of B: ";
+    cin >> r2 >> c2;
+
+    cout << "Enter number of non-zero elements in B: ";
+    cin >> n;
+
+    cout << "Enter row column value:\n";
+
+    for (int i = 0; i < n; i++) {
+        cin >> x >> y >> value;
+        b[x][y] = value;
+    }
+
+    if (c1 != r2) {
+        cout << "Multiplication not possible";
+        return 0;
+    }
+
+    for (int i = 0; i < r1; i++) {
+        for (int j = 0; j < c2; j++) {
+            for (int k = 0; k < c1; k++)
+                c[i][j] += a[i][k] * b[k][j];
+        }
+    }
+
+    cout << "\nResult in triplet form:\n";
+
+    for (int i = 0; i < r1; i++) {
+        for (int j = 0; j < c2; j++) {
+            if (c[i][j] != 0)
+                cout << i << " " << j << " " << c[i][j] << endl;
+        }
+    }
+
+    return 0;
+}
+
+
+
+
+\\Question-7
+
+
+
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int a[100], n;
+    int count = 0;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    cout << "Enter elements: ";
+
+    for (int i = 0; i < n; i++)
+        cin >> a[i];
+
+    for (int i = 0; i < n - 1; i++) {
+
+        for (int j = i + 1; j < n; j++) {
+
+            if (a[i] > a[j])
+                count++;
+        }
+    }
+
+    cout << "Number of inversions: " << count;
+
+    return 0;
+}
+
+
+
+
+\\Question-8
+
+
+
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int a[100], n;
+    int count = 0;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    cout << "Enter elements: ";
+
+    for (int i = 0; i < n; i++)
+        cin >> a[i];
+
+    for (int i = 0; i < n; i++) {
+
+        bool duplicate = false;
+
+        for (int j = 0; j < i; j++) {
+
+            if (a[i] == a[j]) {
+                duplicate = true;
+                break;
+            }
+        }
+
+        if (!duplicate)
+            count++;
+    }
+
+    cout << "Number of distinct elements: " << count;
+
+    return 0;
+}
